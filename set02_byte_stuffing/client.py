@@ -8,9 +8,6 @@ PORT = 5002
 FLAG = "F"   # flag byte marks start and end of frame
 ESC = "E"    # escape byte
 
-# Hardcoded data that contains both FLAG and ESC characters
-DATA = "ABFCDEGHFEI"
-
 
 def byte_stuff(data):
     """Put an ESC before every FLAG or ESC that appears inside the data."""
@@ -22,6 +19,7 @@ def byte_stuff(data):
     return result
 
 
+DATA = input("Enter data (F = flag, E = escape): ").strip()
 stuffed = byte_stuff(DATA)
 frame = FLAG + stuffed + FLAG
 

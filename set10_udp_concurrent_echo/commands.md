@@ -6,11 +6,11 @@
 
 ## Part (a): Program
 
-Files: `client.py`, `demo.py`, `server.py`
+Files: `client.py`, `server.py`
 
 **Concurrent UDP server:** there is only one socket. The main loop calls `recvfrom()`, and each datagram is handed to a **new thread** that processes it (a 2-second `sleep` simulates work) and replies with `sendto()`. The main loop goes straight back to `recvfrom()`.
 
-**Proof of concurrency:** 3 clients each get their reply in ~2.0 s. An iterative server would make the third client wait ~6 s (2 + 2 + 2). The server log shows several threads with requests in progress at once.
+**Demo:** open two client terminals, type a message in one, then quickly type in the other. Both replies come back after ~2 s; an iterative server would make the second one wait ~4 s. The server log shows two threads with requests in progress at once.
 
 ### How to run
 
@@ -18,49 +18,45 @@ Files: `client.py`, `demo.py`, `server.py`
 # Terminal 1
 python3 server.py
 
-# Terminal 2 and 3 (start them together)
-python3 client.py Client1
-python3 client.py Client2
+# Terminal 2
+python3 client.py
 
-# or start 3 clients with one command:
-python3 demo.py
+# Terminal 3 (at the same time)
+python3 client.py
 ```
-To use two machines, pass the server IP: `python3 client.py Client1 192.168.1.10`.
+Type messages in each client terminal, and type `exit` to quit. To use two machines, pass the server IP: `python3 client.py 192.168.1.10`.
 
 ### Output (server terminal)
 ```
 Concurrent UDP echo server listening on port 5010
-[Thread-1 (handle_request)] request from ('127.0.0.1', 50005) : Client2 message 1
-[Thread-2 (handle_request)] request from ('127.0.0.1', 45557) : Client3 message 1
-[Thread-3 (handle_request)] request from ('127.0.0.1', 49120) : Client1 message 1
-[Thread-1 (handle_request)] replied to ('127.0.0.1', 50005)
-[Thread-2 (handle_request)] replied to ('127.0.0.1', 45557)
-[Thread-4 (handle_request)] request from ('127.0.0.1', 50005) : Client2 message 2
-[Thread-5 (handle_request)] request from ('127.0.0.1', 45557) : Client3 message 2
-[Thread-3 (handle_request)] replied to ('127.0.0.1', 49120)
-[Thread-6 (handle_request)] request from ('127.0.0.1', 49120) : Client1 message 2
-[Thread-4 (handle_request)] replied to ('127.0.0.1', 50005)[Thread-5 (handle_request)] replied to ('127.0.0.1', 45557)
-[Thread-7 (handle_request)] request from ('127.0.0.1', 45557) : Client3 message 3
-
-[Thread-8 (handle_request)] request from ('127.0.0.1', 50005) : Client2 message 3
-[Thread-6 (handle_request)] replied to ('127.0.0.1', 49120)
-[Thread-9 (handle_request)] request from ('127.0.0.1', 49120) : Client1 message 3
-[Thread-7 (handle_request)] replied to ('127.0.0.1', 45557)
-[Thread-8 (handle_request)] replied to ('127.0.0.1', 50005)
-[Thread-9 (handle_request)] replied to ('127.0.0.1', 49120)
+[Thread-1 (handle_request)] request from ('127.0.0.1', 34034) : hello from client 1
+[Thread-2 (handle_request)] request from ('127.0.0.1', 50485) : hello from client 2
+[Thread-1 (handle_request)] replied to ('127.0.0.1', 34034)
+[Thread-2 (handle_request)] replied to ('127.0.0.1', 50485)
+[Thread-3 (handle_request)] request from ('127.0.0.1', 34034) : client 1 again
+[Thread-4 (handle_request)] request from ('127.0.0.1', 50485) : client 2 again
+[Thread-3 (handle_request)] replied to ('127.0.0.1', 34034)
+[Thread-4 (handle_request)] replied to ('127.0.0.1', 50485)
 ```
 
-### Output (client terminal)
+### Output (client 1 terminal)
 ```
-Echo: Client2 message 1  (2.0s)
-Echo: Client3 message 1  (2.0s)
-Echo: Client1 message 1  (2.0s)
-Echo: Client2 message 2  (2.0s)Echo: Client3 message 2  (2.0s)
+Sending to 127.0.0.1 5010 - type 'exit' to quit
+Msg: hello from client 1
+Echo: hello from client 1
+Msg: client 1 again
+Echo: client 1 again
+Msg: exit
+```
 
-Echo: Client1 message 2  (2.0s)
-Echo: Client3 message 3  (2.0s)
-Echo: Client2 message 3  (2.0s)
-Echo: Client1 message 3  (2.0s)
+### Output (client 2 terminal)
+```
+Sending to 127.0.0.1 5010 - type 'exit' to quit
+Msg: hello from client 2
+Echo: hello from client 2
+Msg: client 2 again
+Echo: client 2 again
+Msg: exit
 ```
 
 ---

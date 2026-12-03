@@ -100,13 +100,13 @@ The main thread loops on `accept()`. For each client it starts a new `threading.
 fork() creates a separate process with its own memory: heavier, but isolated. Threads share memory: lighter and faster to create, but shared data needs locks.
 
 **Q. How did you show concurrency?**
-Two or three clients run together, each sending messages 1 second apart. The server log shows different threads handling different clients with their messages interleaved. `ss -tan` shows several ESTABLISHED connections on the same server port.
+I opened two client terminals and typed messages in both. Each got its echo immediately, and the server log showed two different threads (Thread-1, Thread-2) serving them at the same time. `ss -tan` shows several ESTABLISHED connections on the same server port.
 
 **Q. Why is a UDP server naturally iterative?**
 It has only one socket and no connections. It just loops on recvfrom/sendto, and each datagram is independent.
 
 **Q. How is the UDP server concurrent?**
-The main loop only calls `recvfrom()` and starts a thread for each datagram. That thread does the processing (a 2-second sleep) and calls `sendto()`. Three clients each get their reply in ~2 s instead of waiting 2 + 2 + 2 s.
+The main loop only calls `recvfrom()` and starts a thread for each datagram. That thread does the processing (a 2-second sleep) and calls `sendto()`. If two clients send at about the same time, both replies come back after ~2 s instead of the second waiting ~4 s.
 
 **Q. Do UDP clients get separate sockets on the server?**
 No. One server socket receives from everyone. `recvfrom()` returns the sender's address, and we reply to that address.

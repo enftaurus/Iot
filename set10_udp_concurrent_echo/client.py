@@ -1,27 +1,27 @@
 # Set 10 (a) - UDP Echo Client
-# Run several at the same time:
-#     python3 client.py Client1
-#     python3 client.py Client2
-# Optional 2nd argument = server IP.
+# Run in two or more terminals at the same time:  python3 client.py  [server_ip]
+# Type messages; type 'exit' to quit.
 import socket
 import sys
-import time
 
-NAME = sys.argv[1] if len(sys.argv) > 1 else "Client"
-HOST = sys.argv[2] if len(sys.argv) > 2 else "127.0.0.1"
+HOST = sys.argv[1] if len(sys.argv) > 1 else "127.0.0.1"
 PORT = 5010
 
 client = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-client.settimeout(5)
+client.settimeout(5)       # UDP is unreliable, so don't wait forever
+print("Sending to", HOST, PORT, "- type 'exit' to quit")
 
-for i in range(1, 4):
-    msg = "%s message %d" % (NAME, i)
-    start = time.time()
+while True:
+    msg = input("Msg: ")
+    if msg == "exit":
+        break
+    if msg == "":
+        continue
     client.sendto(msg.encode(), (HOST, PORT))
     try:
         reply, _ = client.recvfrom(1024)
-        print("Echo: %s  (%.1fs)" % (reply.decode(), time.time() - start))
+        print("Echo:", reply.decode())
     except socket.timeout:
-        print("No reply for", msg)
+        print("No reply (timeout)")
 
 client.close()

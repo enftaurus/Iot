@@ -21,12 +21,12 @@ python3 server.py
 # Terminal 2
 python3 client.py
 ```
-To use two machines, pass the server IP: `python3 client.py 192.168.1.10`.
+The client asks for the data; include F and E characters to see stuffing. To use two machines, pass the server IP: `python3 client.py 192.168.1.10`.
 
 ### Output (server terminal)
 ```
 Server waiting on port 5002 ...
-Connected to ('127.0.0.1', 60952)
+Connected to ('127.0.0.1', 51476)
 Received frame       : FABEFCDEEGHEFEEIF
 After removing flags : ABEFCDEEGHEFEEI
 After de-stuffing    : ABFCDEGHFEI
@@ -34,6 +34,7 @@ After de-stuffing    : ABFCDEGHFEI
 
 ### Output (client terminal)
 ```
+Enter data (F = flag, E = escape): ABFCDEGHFEI
 FLAG = F  ESC = E
 Original data  : ABFCDEGHFEI
 After stuffing : ABEFCDEEGHEFEEI

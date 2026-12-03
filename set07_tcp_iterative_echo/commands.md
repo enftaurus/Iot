@@ -10,7 +10,7 @@ Files: `client.py`, `server.py`
 
 **Iterative server:** one loop and one client at a time. `socket() → bind() → listen() → [accept() → recv/send until client closes → close()] → back to accept()`. Other clients wait in the listen backlog until the current one finishes.
 
-**Client:** `socket() → connect() → send()/recv() → close()`. It sends 4 hardcoded messages and prints each echo.
+**Client:** `socket() → connect() → send()/recv() → close()`. You type each message, it prints the echo, and `exit` quits.
 
 ### How to run
 
@@ -21,26 +21,25 @@ python3 server.py
 # Terminal 2
 python3 client.py
 ```
-To use two machines, pass the server IP: `python3 client.py 192.168.1.10`.
+Type messages, and type `exit` to quit. To use two machines, pass the server IP: `python3 client.py 192.168.1.10`.
 
 ### Output (server terminal)
 ```
 Iterative TCP echo server listening on port 5007
-Connected to ('127.0.0.1', 50014)
-Received from ('127.0.0.1', 50014) : Hello
-Received from ('127.0.0.1', 50014) : Computer Networks
-Received from ('127.0.0.1', 50014) : TCP echo test
-Received from ('127.0.0.1', 50014) : bye
-Connection closed with ('127.0.0.1', 50014)
+Connected to ('127.0.0.1', 32940)
+Received from ('127.0.0.1', 32940) : Hello
+Received from ('127.0.0.1', 32940) : Computer Networks
+Connection closed with ('127.0.0.1', 32940)
 ```
 
 ### Output (client terminal)
 ```
-Connected to server 127.0.0.1 5007
-Sent: Hello | Echo: Hello
-Sent: Computer Networks | Echo: Computer Networks
-Sent: TCP echo test | Echo: TCP echo test
-Sent: bye | Echo: bye
+Connected to server 127.0.0.1 5007 - type 'exit' to quit
+Msg: Hello
+Echo: Hello
+Msg: Computer Networks
+Echo: Computer Networks
+Msg: exit
 ```
 
 ---

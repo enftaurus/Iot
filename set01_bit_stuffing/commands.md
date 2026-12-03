@@ -10,7 +10,7 @@ Files: `client.py`, `server.py`
 
 **Idea:** HDLC-style frames start and end with the flag `01111110`. If the data itself contains six 1s in a row, the receiver would mistake it for a flag. So the **sender inserts a `0` after every five consecutive `1`s** (bit stuffing), and the **receiver removes the `0` that follows five consecutive `1`s** (de-stuffing).
 
-- Client (sender): hardcoded data, stuffs it, adds flags, sends over TCP.
+- Client (sender): asks you for the binary data, stuffs it, adds flags, sends over TCP.
 - Server (receiver): removes flags, de-stuffs, prints the original and sends it back for verification.
 
 ### How to run
@@ -22,12 +22,12 @@ python3 server.py
 # Terminal 2
 python3 client.py
 ```
-To use two machines, pass the server IP: `python3 client.py 192.168.1.10`.
+The client asks for the binary data. To use two machines, pass the server IP: `python3 client.py 192.168.1.10`.
 
 ### Output (server terminal)
 ```
 Server waiting on port 5001 ...
-Connected to ('127.0.0.1', 33592)
+Connected to ('127.0.0.1', 43150)
 Received frame        : 01111110011111011011111010111110001111110
 After removing flags  : 0111110110111110101111100
 After de-stuffing     : 0111111101111110111110
@@ -35,6 +35,7 @@ After de-stuffing     : 0111111101111110111110
 
 ### Output (client terminal)
 ```
+Enter binary data: 0111111101111110111110
 Original data   : 0111111101111110111110
 After stuffing  : 0111110110111110101111100
 Frame sent      : 01111110011111011011111010111110001111110

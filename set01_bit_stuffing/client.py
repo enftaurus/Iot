@@ -7,9 +7,6 @@ HOST = sys.argv[1] if len(sys.argv) > 1 else "127.0.0.1"
 PORT = 5001
 FLAG = "01111110"
 
-# Hardcoded data (contains runs of 1s so stuffing is visible)
-DATA = "0111111101111110111110"
-
 
 def bit_stuff(data):
     """Insert a 0 after every five consecutive 1s."""
@@ -27,6 +24,7 @@ def bit_stuff(data):
     return result
 
 
+DATA = input("Enter binary data: ").strip()
 stuffed = bit_stuff(DATA)
 frame = FLAG + stuffed + FLAG
 

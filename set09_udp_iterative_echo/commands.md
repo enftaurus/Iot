@@ -10,7 +10,7 @@ Files: `client.py`, `server.py`
 
 **UDP is connectionless:** no `listen()`, `accept()` or `connect()` is needed.
 Server: `socket(SOCK_DGRAM) → bind() → loop { recvfrom() → sendto(same data, sender addr) }`. It handles one datagram at a time (iterative).
-Client: `socket(SOCK_DGRAM) → sendto() → recvfrom()`. It sets a **timeout**, because UDP gives no delivery guarantee and a lost datagram would otherwise block forever.
+Client: `socket(SOCK_DGRAM) → sendto() → recvfrom()`. You type each message, and `exit` quits. It sets a **timeout**, because UDP gives no delivery guarantee and a lost datagram would otherwise block forever.
 
 ### How to run
 
@@ -21,23 +21,23 @@ python3 server.py
 # Terminal 2
 python3 client.py
 ```
-To use two machines, pass the server IP: `python3 client.py 192.168.1.10`.
+Type messages, and type `exit` to quit. To use two machines, pass the server IP: `python3 client.py 192.168.1.10`.
 
 ### Output (server terminal)
 ```
 Iterative UDP echo server listening on port 5009
-Received from ('127.0.0.1', 35282) : Hello
-Received from ('127.0.0.1', 35282) : Computer Networks
-Received from ('127.0.0.1', 35282) : UDP echo test
-Received from ('127.0.0.1', 35282) : bye
+Received from ('127.0.0.1', 42688) : Hello
+Received from ('127.0.0.1', 42688) : UDP echo test
 ```
 
 ### Output (client terminal)
 ```
-Sent: Hello | Echo: Hello
-Sent: Computer Networks | Echo: Computer Networks
-Sent: UDP echo test | Echo: UDP echo test
-Sent: bye | Echo: bye
+Sending to 127.0.0.1 5009 - type 'exit' to quit
+Msg: Hello
+Echo: Hello
+Msg: UDP echo test
+Echo: UDP echo test
+Msg: exit
 ```
 
 ---

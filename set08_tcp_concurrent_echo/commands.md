@@ -6,11 +6,11 @@
 
 ## Part (a): Program
 
-Files: `client.py`, `demo.py`, `server.py`
+Files: `client.py`, `server.py`
 
 **Concurrent server:** the main thread only calls `accept()`. For each new connection it starts a **new thread** (`handle_client`) that echoes for that client, so several clients are served **at the same time**. (A C version would use `fork()`, one child process per client.)
 
-Each client sends 5 messages with a 1-second pause between them, so the clients' messages interleave at the server. That interleaving is the proof of concurrency.
+**Demo:** open two client terminals and type in both. Each gets its echo immediately, and the server log shows two different threads serving them at the same time. That is the proof of concurrency.
 
 ### How to run
 
@@ -18,61 +18,45 @@ Each client sends 5 messages with a 1-second pause between them, so the clients'
 # Terminal 1
 python3 server.py
 
-# Terminal 2 and 3 (start them together)
-python3 client.py Client1
-python3 client.py Client2
+# Terminal 2
+python3 client.py
 
-# or start 3 clients with one command:
-python3 demo.py
+# Terminal 3 (at the same time)
+python3 client.py
 ```
-To use two machines, pass the server IP: `python3 client.py Client1 192.168.1.10`.
+Type messages in each client terminal, and type `exit` to quit. To use two machines, pass the server IP: `python3 client.py 192.168.1.10`.
 
 ### Output (server terminal)
 ```
 Concurrent TCP echo server listening on port 5008
-[Thread-1 (handle_client)] connected to ('127.0.0.1', 39036)  (active clients: 1)
-[Thread-1 (handle_client)] from ('127.0.0.1', 39036) : Client2 message 1
-[Thread-2 (handle_client)] connected to ('127.0.0.1', 39042)  (active clients: 2)
-[Thread-2 (handle_client)] from ('127.0.0.1', 39042) : Client3 message 1
-[Thread-3 (handle_client)] connected to ('127.0.0.1', 39048)  (active clients: 3)
-[Thread-3 (handle_client)] from ('127.0.0.1', 39048) : Client1 message 1
-[Thread-1 (handle_client)] from ('127.0.0.1', 39036) : Client2 message 2
-[Thread-2 (handle_client)] from ('127.0.0.1', 39042) : Client3 message 2
-[Thread-3 (handle_client)] from ('127.0.0.1', 39048) : Client1 message 2
-[Thread-1 (handle_client)] from ('127.0.0.1', 39036) : Client2 message 3
-[Thread-2 (handle_client)] from ('127.0.0.1', 39042) : Client3 message 3
-[Thread-3 (handle_client)] from ('127.0.0.1', 39048) : Client1 message 3
-[Thread-1 (handle_client)] from ('127.0.0.1', 39036) : Client2 message 4
-[Thread-2 (handle_client)] from ('127.0.0.1', 39042) : Client3 message 4
-[Thread-3 (handle_client)] from ('127.0.0.1', 39048) : Client1 message 4
-[Thread-1 (handle_client)] from ('127.0.0.1', 39036) : Client2 message 5
-[Thread-2 (handle_client)] from ('127.0.0.1', 39042) : Client3 message 5
-[Thread-3 (handle_client)] from ('127.0.0.1', 39048) : Client1 message 5
-[Thread-1 (handle_client)] connection closed with ('127.0.0.1', 39036)
-[Thread-2 (handle_client)] connection closed with ('127.0.0.1', 39042)
-[Thread-3 (handle_client)] connection closed with ('127.0.0.1', 39048)
+[Thread-1 (handle_client)] connected to ('127.0.0.1', 55628)  (active clients: 1)
+[Thread-2 (handle_client)] connected to ('127.0.0.1', 55642)  (active clients: 2)
+[Thread-1 (handle_client)] from ('127.0.0.1', 55628) : hello from client 1
+[Thread-2 (handle_client)] from ('127.0.0.1', 55642) : hello from client 2
+[Thread-1 (handle_client)] from ('127.0.0.1', 55628) : client 1 again
+[Thread-2 (handle_client)] from ('127.0.0.1', 55642) : client 2 again
+[Thread-1 (handle_client)] connection closed with ('127.0.0.1', 55628)
+[Thread-2 (handle_client)] connection closed with ('127.0.0.1', 55642)
 ```
 
-### Output (client terminal)
+### Output (client 1 terminal)
 ```
-Client2 connected to 127.0.0.1 5008
-Echo: Client2 message 1
-Client3 connected to 127.0.0.1 5008
-Client1 connected to 127.0.0.1 5008
-Echo: Client3 message 1
-Echo: Client1 message 1
-Echo: Client2 message 2
-Echo: Client3 message 2
-Echo: Client1 message 2
-Echo: Client2 message 3
-Echo: Client3 message 3
-Echo: Client1 message 3
-Echo: Client2 message 4
-Echo: Client3 message 4
-Echo: Client1 message 4
-Echo: Client2 message 5
-Echo: Client3 message 5
-Echo: Client1 message 5
+Connected to server 127.0.0.1 5008 - type 'exit' to quit
+Msg: hello from client 1
+Echo: hello from client 1
+Msg: client 1 again
+Echo: client 1 again
+Msg: exit
+```
+
+### Output (client 2 terminal)
+```
+Connected to server 127.0.0.1 5008 - type 'exit' to quit
+Msg: hello from client 2
+Echo: hello from client 2
+Msg: client 2 again
+Echo: client 2 again
+Msg: exit
 ```
 
 ---
@@ -118,7 +102,7 @@ tcp   0   0 127.0.0.1:45822     127.0.0.1:5008      ESTABLISHED
 
 Other TCP states: `SYN-SENT`, `SYN-RECV` (handshake), `FIN-WAIT-1/2`, `CLOSE-WAIT`, `LAST-ACK` (closing).
 
-For the concurrent server, start 2–3 clients (`python3 demo.py`) and run it while they are running: you see **one LISTEN socket and one ESTAB pair per client**, all on server port 5008. That proves several connections are being served at the same time. With an iterative server, a second client would connect (kernel completes the handshake) but would not be served until the first finishes.
+For the concurrent server, connect 2–3 clients from separate terminals and run it while they are connected: you see **one LISTEN socket and one ESTAB pair per client**, all on server port 5008. That proves several connections are being served at the same time. With an iterative server, a second client would connect (kernel completes the handshake) but would not be served until the first finishes.
 ```
 $ ss -tan | grep 5008
 LISTEN  0  5        0.0.0.0:5008        0.0.0.0:*

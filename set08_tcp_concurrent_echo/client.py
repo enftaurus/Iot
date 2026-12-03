@@ -1,24 +1,23 @@
 # Set 8 (a) - TCP Echo Client
-# Open two or more terminals and run at the same time:
-#     python3 client.py Client1
-#     python3 client.py Client2
-# Optional 2nd argument = server IP.
+# Run in two or more terminals at the same time:  python3 client.py  [server_ip]
+# Type messages; type 'exit' to quit.
 import socket
 import sys
-import time
 
-NAME = sys.argv[1] if len(sys.argv) > 1 else "Client"
-HOST = sys.argv[2] if len(sys.argv) > 2 else "127.0.0.1"
+HOST = sys.argv[1] if len(sys.argv) > 1 else "127.0.0.1"
 PORT = 5008
 
 client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 client.connect((HOST, PORT))
-print(NAME, "connected to", HOST, PORT)
+print("Connected to server", HOST, PORT, "- type 'exit' to quit")
 
-for i in range(1, 6):
-    msg = "%s message %d" % (NAME, i)
+while True:
+    msg = input("Msg: ")
+    if msg == "exit":
+        break
+    if msg == "":
+        continue
     client.sendall(msg.encode())
     print("Echo:", client.recv(1024).decode())
-    time.sleep(1)        # pause so the clients overlap at the server
 
 client.close()
