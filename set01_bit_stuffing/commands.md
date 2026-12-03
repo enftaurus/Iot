@@ -27,7 +27,7 @@ To use two machines, pass the server IP: `python3 client.py 192.168.1.10`.
 ### Output (server terminal)
 ```
 Server waiting on port 5001 ...
-Connected to ('127.0.0.1', 40244)
+Connected to ('127.0.0.1', 33592)
 Received frame        : 01111110011111011011111010111110001111110
 After removing flags  : 0111110110111110101111100
 After de-stuffing     : 0111111101111110111110

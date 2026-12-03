@@ -30,37 +30,37 @@ To use two machines, pass the server IP: `python3 client.py Client1 192.168.1.10
 ### Output (server terminal)
 ```
 Concurrent UDP echo server listening on port 5010
-[Thread-1 (handle_request)] request from ('127.0.0.1', 58443) : Client1 message 1
-[Thread-2 (handle_request)] request from ('127.0.0.1', 41314) : Client3 message 1
-[Thread-3 (handle_request)] request from ('127.0.0.1', 57501) : Client2 message 1
-[Thread-1 (handle_request)] replied to ('127.0.0.1', 58443)
-[Thread-4 (handle_request)] request from ('127.0.0.1', 58443) : Client1 message 2
-[Thread-2 (handle_request)] replied to ('127.0.0.1', 41314)
-[Thread-5 (handle_request)] request from ('127.0.0.1', 41314) : Client3 message 2
-[Thread-3 (handle_request)] replied to ('127.0.0.1', 57501)
-[Thread-6 (handle_request)] request from ('127.0.0.1', 57501) : Client2 message 2
-[Thread-4 (handle_request)] replied to ('127.0.0.1', 58443)
-[Thread-7 (handle_request)] request from ('127.0.0.1', 58443) : Client1 message 3
-[Thread-5 (handle_request)] replied to ('127.0.0.1', 41314)
-[Thread-8 (handle_request)] request from ('127.0.0.1', 41314) : Client3 message 3
-[Thread-6 (handle_request)] replied to ('127.0.0.1', 57501)
-[Thread-9 (handle_request)] request from ('127.0.0.1', 57501) : Client2 message 3
-[Thread-7 (handle_request)] replied to ('127.0.0.1', 58443)
-[Thread-8 (handle_request)] replied to ('127.0.0.1', 41314)
-[Thread-9 (handle_request)] replied to ('127.0.0.1', 57501)
+[Thread-1 (handle_request)] request from ('127.0.0.1', 50005) : Client2 message 1
+[Thread-2 (handle_request)] request from ('127.0.0.1', 45557) : Client3 message 1
+[Thread-3 (handle_request)] request from ('127.0.0.1', 49120) : Client1 message 1
+[Thread-1 (handle_request)] replied to ('127.0.0.1', 50005)
+[Thread-2 (handle_request)] replied to ('127.0.0.1', 45557)
+[Thread-4 (handle_request)] request from ('127.0.0.1', 50005) : Client2 message 2
+[Thread-5 (handle_request)] request from ('127.0.0.1', 45557) : Client3 message 2
+[Thread-3 (handle_request)] replied to ('127.0.0.1', 49120)
+[Thread-6 (handle_request)] request from ('127.0.0.1', 49120) : Client1 message 2
+[Thread-4 (handle_request)] replied to ('127.0.0.1', 50005)[Thread-5 (handle_request)] replied to ('127.0.0.1', 45557)
+[Thread-7 (handle_request)] request from ('127.0.0.1', 45557) : Client3 message 3
+
+[Thread-8 (handle_request)] request from ('127.0.0.1', 50005) : Client2 message 3
+[Thread-6 (handle_request)] replied to ('127.0.0.1', 49120)
+[Thread-9 (handle_request)] request from ('127.0.0.1', 49120) : Client1 message 3
+[Thread-7 (handle_request)] replied to ('127.0.0.1', 45557)
+[Thread-8 (handle_request)] replied to ('127.0.0.1', 50005)
+[Thread-9 (handle_request)] replied to ('127.0.0.1', 49120)
 ```
 
 ### Output (client terminal)
 ```
-Echo: Client1 message 1  (2.0s)
-Echo: Client3 message 1  (2.0s)
 Echo: Client2 message 1  (2.0s)
+Echo: Client3 message 1  (2.0s)
+Echo: Client1 message 1  (2.0s)
+Echo: Client2 message 2  (2.0s)Echo: Client3 message 2  (2.0s)
+
 Echo: Client1 message 2  (2.0s)
-Echo: Client3 message 2  (2.0s)
-Echo: Client2 message 2  (2.0s)
-Echo: Client1 message 3  (2.0s)
 Echo: Client3 message 3  (2.0s)
 Echo: Client2 message 3  (2.0s)
+Echo: Client1 message 3  (2.0s)
 ```
 
 ---

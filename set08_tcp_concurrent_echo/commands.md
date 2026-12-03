@@ -30,49 +30,49 @@ To use two machines, pass the server IP: `python3 client.py Client1 192.168.1.10
 ### Output (server terminal)
 ```
 Concurrent TCP echo server listening on port 5008
-[Thread-1 (handle_client)] connected to ('127.0.0.1', 53534)  (active clients: 1)
-[Thread-1 (handle_client)] from ('127.0.0.1', 53534) : Client1 message 1
-[Thread-2 (handle_client)] connected to ('127.0.0.1', 53536)  (active clients: 2)
-[Thread-2 (handle_client)] from ('127.0.0.1', 53536) : Client3 message 1
-[Thread-3 (handle_client)] connected to ('127.0.0.1', 53540)  (active clients: 3)
-[Thread-3 (handle_client)] from ('127.0.0.1', 53540) : Client2 message 1
-[Thread-1 (handle_client)] from ('127.0.0.1', 53534) : Client1 message 2
-[Thread-2 (handle_client)] from ('127.0.0.1', 53536) : Client3 message 2
-[Thread-3 (handle_client)] from ('127.0.0.1', 53540) : Client2 message 2
-[Thread-2 (handle_client)] from ('127.0.0.1', 53536) : Client3 message 3
-[Thread-1 (handle_client)] from ('127.0.0.1', 53534) : Client1 message 3
-[Thread-3 (handle_client)] from ('127.0.0.1', 53540) : Client2 message 3
-[Thread-2 (handle_client)] from ('127.0.0.1', 53536) : Client3 message 4
-[Thread-1 (handle_client)] from ('127.0.0.1', 53534) : Client1 message 4
-[Thread-3 (handle_client)] from ('127.0.0.1', 53540) : Client2 message 4
-[Thread-1 (handle_client)] from ('127.0.0.1', 53534) : Client1 message 5[Thread-2 (handle_client)] from ('127.0.0.1', 53536) : Client3 message 5
-
-[Thread-3 (handle_client)] from ('127.0.0.1', 53540) : Client2 message 5
-[Thread-1 (handle_client)] connection closed with ('127.0.0.1', 53534)
-[Thread-2 (handle_client)] connection closed with ('127.0.0.1', 53536)
-[Thread-3 (handle_client)] connection closed with ('127.0.0.1', 53540)
+[Thread-1 (handle_client)] connected to ('127.0.0.1', 39036)  (active clients: 1)
+[Thread-1 (handle_client)] from ('127.0.0.1', 39036) : Client2 message 1
+[Thread-2 (handle_client)] connected to ('127.0.0.1', 39042)  (active clients: 2)
+[Thread-2 (handle_client)] from ('127.0.0.1', 39042) : Client3 message 1
+[Thread-3 (handle_client)] connected to ('127.0.0.1', 39048)  (active clients: 3)
+[Thread-3 (handle_client)] from ('127.0.0.1', 39048) : Client1 message 1
+[Thread-1 (handle_client)] from ('127.0.0.1', 39036) : Client2 message 2
+[Thread-2 (handle_client)] from ('127.0.0.1', 39042) : Client3 message 2
+[Thread-3 (handle_client)] from ('127.0.0.1', 39048) : Client1 message 2
+[Thread-1 (handle_client)] from ('127.0.0.1', 39036) : Client2 message 3
+[Thread-2 (handle_client)] from ('127.0.0.1', 39042) : Client3 message 3
+[Thread-3 (handle_client)] from ('127.0.0.1', 39048) : Client1 message 3
+[Thread-1 (handle_client)] from ('127.0.0.1', 39036) : Client2 message 4
+[Thread-2 (handle_client)] from ('127.0.0.1', 39042) : Client3 message 4
+[Thread-3 (handle_client)] from ('127.0.0.1', 39048) : Client1 message 4
+[Thread-1 (handle_client)] from ('127.0.0.1', 39036) : Client2 message 5
+[Thread-2 (handle_client)] from ('127.0.0.1', 39042) : Client3 message 5
+[Thread-3 (handle_client)] from ('127.0.0.1', 39048) : Client1 message 5
+[Thread-1 (handle_client)] connection closed with ('127.0.0.1', 39036)
+[Thread-2 (handle_client)] connection closed with ('127.0.0.1', 39042)
+[Thread-3 (handle_client)] connection closed with ('127.0.0.1', 39048)
 ```
 
 ### Output (client terminal)
 ```
-Client1 connected to 127.0.0.1 5008
-Echo: Client1 message 1
-Client3 connected to 127.0.0.1 5008
-Echo: Client3 message 1
 Client2 connected to 127.0.0.1 5008
 Echo: Client2 message 1
-Echo: Client1 message 2
-Echo: Client3 message 2
+Client3 connected to 127.0.0.1 5008
+Client1 connected to 127.0.0.1 5008
+Echo: Client3 message 1
+Echo: Client1 message 1
 Echo: Client2 message 2
+Echo: Client3 message 2
+Echo: Client1 message 2
+Echo: Client2 message 3
 Echo: Client3 message 3
 Echo: Client1 message 3
-Echo: Client2 message 3
+Echo: Client2 message 4
 Echo: Client3 message 4
 Echo: Client1 message 4
-Echo: Client2 message 4
+Echo: Client2 message 5
 Echo: Client3 message 5
 Echo: Client1 message 5
-Echo: Client2 message 5
 ```
 
 ---
@@ -118,7 +118,7 @@ tcp   0   0 127.0.0.1:45822     127.0.0.1:5008      ESTABLISHED
 
 Other TCP states: `SYN-SENT`, `SYN-RECV` (handshake), `FIN-WAIT-1/2`, `CLOSE-WAIT`, `LAST-ACK` (closing).
 
-For the concurrent server, start 2–3 clients (`python3 demo.py`) and run it while they are running: you see **one LISTEN socket and one ESTAB pair per client**, all on server port 5008. That proves several connections are being served at the same time. With the iterative server (Set 7), a second client would connect (kernel completes the handshake) but would not be served until the first finishes.
+For the concurrent server, start 2–3 clients (`python3 demo.py`) and run it while they are running: you see **one LISTEN socket and one ESTAB pair per client**, all on server port 5008. That proves several connections are being served at the same time. With an iterative server, a second client would connect (kernel completes the handshake) but would not be served until the first finishes.
 ```
 $ ss -tan | grep 5008
 LISTEN  0  5        0.0.0.0:5008        0.0.0.0:*
@@ -165,7 +165,7 @@ Received from ('127.0.0.1', 51234) : networks lab
 
 Notes: telnet sends text **unencrypted** (port 23 was used for remote login; SSH replaced it). The line may arrive with `\r\n` at the end because telnet sends CR+LF. Telnet uses TCP only, so it cannot test the UDP servers; use `nc -u <ip> <port>` for those. If telnet is not installed: `sudo apt install telnet`, or use `nc <ip> 5008`.
 
-**Concurrency check:** open two terminals and run `telnet 127.0.0.1 5008` in both. Type in either one: both get echoes immediately, and the server shows two different threads (`Thread-1`, `Thread-2`). With the iterative server in Set 7, the second telnet connects but gets no echo until the first one quits.
+**Concurrency check:** open two terminals and run `telnet 127.0.0.1 5008` in both. Type in either one: both get echoes immediately, and the server shows two different threads (`Thread-1`, `Thread-2`). With an iterative server, the second telnet connects but gets no echo until the first one quits.
 
 ### `ifconfig`
 Shows every network interface on the machine with its IP address, mask, MAC address and traffic counters. (Old net-tools command; on Windows use `ipconfig /all`.)

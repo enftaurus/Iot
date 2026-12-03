@@ -26,10 +26,10 @@ To use two machines, pass the server IP: `python3 client.py 192.168.1.10`.
 ### Output (server terminal)
 ```
 Iterative UDP echo server listening on port 5009
-Received from ('127.0.0.1', 38475) : Hello
-Received from ('127.0.0.1', 38475) : Computer Networks
-Received from ('127.0.0.1', 38475) : UDP echo test
-Received from ('127.0.0.1', 38475) : bye
+Received from ('127.0.0.1', 35282) : Hello
+Received from ('127.0.0.1', 35282) : Computer Networks
+Received from ('127.0.0.1', 35282) : UDP echo test
+Received from ('127.0.0.1', 35282) : bye
 ```
 
 ### Output (client terminal)

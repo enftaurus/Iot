@@ -91,18 +91,18 @@ Lists all sockets (connections and listening ports). `-a` = all (including liste
 $ netstat -an
 Active Internet connections (servers and established)
 Proto Recv-Q Send-Q Local Address           Foreign Address         State
-tcp        0      0 0.0.0.0:5007            0.0.0.0:*               LISTEN
+tcp        0      0 0.0.0.0:8000            0.0.0.0:*               LISTEN
 tcp        0      0 127.0.0.53:53           0.0.0.0:*               LISTEN
 tcp        0      0 0.0.0.0:22              0.0.0.0:*               LISTEN
-tcp        0      0 127.0.0.1:5007          127.0.0.1:45822         ESTABLISHED
-tcp        0      0 127.0.0.1:45822         127.0.0.1:5007          ESTABLISHED
+tcp        0      0 127.0.0.1:8000          127.0.0.1:45822         ESTABLISHED
+tcp        0      0 127.0.0.1:45822         127.0.0.1:8000          ESTABLISHED
 tcp        0      0 192.168.1.10:51544      142.250.183.14:443      TIME_WAIT
 udp        0      0 127.0.0.53:53           0.0.0.0:*
 udp        0      0 0.0.0.0:68              0.0.0.0:*
 Active UNIX domain sockets (servers and established)
 ...
 ```
-(The `5007` lines appear if you run a server, e.g. `python3 server.py` from Set 7, while running this command.)
+(To see a listening socket of your own, start a test server in another terminal with `python3 -m http.server 8000`, then run this command. The `8000` lines are that server.)
 
 | Column | Meaning |
 |---|---|
@@ -131,10 +131,10 @@ $ ss -an
 Netid  State      Recv-Q Send-Q   Local Address:Port     Peer Address:Port
 udp    UNCONN     0      0        127.0.0.53%lo:53            0.0.0.0:*
 udp    UNCONN     0      0              0.0.0.0:68            0.0.0.0:*
-tcp    LISTEN     0      5              0.0.0.0:5007          0.0.0.0:*
+tcp    LISTEN     0      5              0.0.0.0:8000          0.0.0.0:*
 tcp    LISTEN     0      128            0.0.0.0:22            0.0.0.0:*
-tcp    ESTAB      0      0            127.0.0.1:5007        127.0.0.1:45822
-tcp    ESTAB      0      0            127.0.0.1:45822       127.0.0.1:5007
+tcp    ESTAB      0      0            127.0.0.1:8000        127.0.0.1:45822
+tcp    ESTAB      0      0            127.0.0.1:45822       127.0.0.1:8000
 tcp    TIME-WAIT  0      0         192.168.1.10:51544  142.250.183.14:443
 ```
 

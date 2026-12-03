@@ -26,12 +26,12 @@ To use two machines, pass the server IP: `python3 client.py 192.168.1.10`.
 ### Output (server terminal)
 ```
 Iterative TCP echo server listening on port 5007
-Connected to ('127.0.0.1', 47644)
-Received from ('127.0.0.1', 47644) : Hello
-Received from ('127.0.0.1', 47644) : Computer Networks
-Received from ('127.0.0.1', 47644) : TCP echo test
-Received from ('127.0.0.1', 47644) : bye
-Connection closed with ('127.0.0.1', 47644)
+Connected to ('127.0.0.1', 50014)
+Received from ('127.0.0.1', 50014) : Hello
+Received from ('127.0.0.1', 50014) : Computer Networks
+Received from ('127.0.0.1', 50014) : TCP echo test
+Received from ('127.0.0.1', 50014) : bye
+Connection closed with ('127.0.0.1', 50014)
 ```
 
 ### Output (client terminal)
